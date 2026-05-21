@@ -1,0 +1,29 @@
+mqtt:
+  host: mqtt_broker
+
+detectors:
+  owl:
+    type: cpu
+
+cameras:
+  dummy_camera:
+    enabled: true
+    ffmpeg:
+      input_args: -re -stream_loop -1
+      inputs:
+        - path: /media/frigate/sample_walk.mp4
+          roles:
+            - detect
+    # Explicitly configure detection scaling parameters
+    detect:
+      enabled: true
+      width: 1280
+      height: 720
+      fps: 5
+    objects:
+      track:
+        - person
+      filters:
+        person:
+          # Lower the required threshold slightly to ensure it prints immediately
+          threshold: 0.5
